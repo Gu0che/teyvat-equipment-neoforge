@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/lightfall_blade"
+  }
+}

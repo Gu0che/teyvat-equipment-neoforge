@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/engulfing_lightning_max"
+  },
+  "gui_light": "front",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/engulfing_lightning_max"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/engulfing_lightning_in_hand_max"
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/engulfing_lightning_in_hand_max"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "teyvat_equipment:item/engulfing_lightning_thirdperson_max",
+      "textures": {
+        "layer0": "teyvat_equipment:item/engulfing_lightning_in_hand_max_thirdperson"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "teyvat_equipment:item/engulfing_lightning_thirdperson_max",
+      "textures": {
+        "layer0": "teyvat_equipment:item/engulfing_lightning_in_hand_max_thirdperson"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:raiden_burst": 1.0
+      },
+      "model": "teyvat_equipment:item/engulfing_lightning_dream"
+    }
+  ]
+}

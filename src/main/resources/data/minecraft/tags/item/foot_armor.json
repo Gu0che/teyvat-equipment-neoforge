@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvat_equipment:mora_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_boots",
+      "required": false
+    }
+  ]
+}

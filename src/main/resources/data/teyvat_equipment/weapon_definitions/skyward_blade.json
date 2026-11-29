@@ -1,0 +1,65 @@
+{
+  "tier": "netherite",
+  "attack_damage": 8,
+  "attack_speed": 1.6,
+  "ability": "teyvat_equipment:skyward_blade",
+  "animation_family": "sword",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "timing": {
+    "capacity": 80,
+    "burst_cost": 80,
+    "skill_cooldown_ticks": 600,
+    "burst_cooldown_ticks": 400
+  },
+  "vertical_range": 3,
+  "herald": {
+    "radius": 3,
+    "orbit_radius": 2,
+    "contact_radius": 0.65,
+    "team_radius": 6,
+    "duration_ticks": 300,
+    "heal_interval_ticks": 100,
+    "orbit_period_ticks": 40,
+    "contact_interval_ticks": 20
+  },
+  "burst": {
+    "radius": 8,
+    "windup_ticks": 20,
+    "duration_ticks": 300,
+    "heal_interval_ticks": 30
+  },
+  "multipliers": {
+    "initial": {
+      "base": 0.6,
+      "enhancement": 0.06,
+      "refinement": 0.3
+    },
+    "contact": {
+      "base": 0.3,
+      "enhancement": 0.03,
+      "refinement": 0.15
+    },
+    "hit_heal": {
+      "base": 0.05,
+      "enhancement": 0.001,
+      "refinement": 0.005
+    },
+    "periodic_heal": {
+      "base": 0.1,
+      "enhancement": 0.002,
+      "refinement": 0.01
+    },
+    "burst_damage": {
+      "base": 2,
+      "enhancement": 0.15,
+      "refinement": 0.5
+    },
+    "mark_heal": {
+      "base": 0.15,
+      "enhancement": 0.003,
+      "refinement": 0.02
+    }
+  }
+}

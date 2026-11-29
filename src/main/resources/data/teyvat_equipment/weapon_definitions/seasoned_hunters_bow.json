@@ -1,0 +1,10 @@
+{
+  "tier": "stone",
+  "attack_damage": 5,
+  "attack_speed": 1.6,
+  "animation_family": "bow",
+  "stars": 2,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "teyvat_equipment:item/apprentices_notes"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/apprentices_notes_s"
+    }
+  ]
+}

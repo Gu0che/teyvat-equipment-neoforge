@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "teyvat_equipment:item/seasoned_hunters_bow_max"
+  }
+}

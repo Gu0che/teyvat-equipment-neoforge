@@ -1,0 +1,106 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def betterCombatTestDir = providers.gradleProperty('betterCombatTestDir').orNull
+def delightTestDir = providers.gradleProperty('delightTestDir').orNull
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+if (betterCombatTestDir != null) {
+    sourceSets.gameTest.java.srcDir('src/betterCombatGameTest/java')
+    def testMods = ['bettercombat-2.4.0.jar', 'playeranimator-2.0.4.jar', 'clothconfig-15.0.140.jar']
+            .collect { file(betterCombatTestDir).toPath().resolve(it).toFile() }
+    testMods.each { mod ->
+        if (!mod.isFile()) {
+            throw new GradleException("Missing Better Combat test dependency: ${mod}")
+        }
+    }
+    dependencies {
+        gameTestRuntimeOnly files(testMods)
+    }
+}
+
+if (delightTestDir != null) {
+    def testMods = ['teyvatdelight.jar', 'farmersdelight.jar']
+            .collect { file(delightTestDir).toPath().resolve(it).toFile() }
+    testMods.each { mod ->
+        if (!mod.isFile()) {
+            throw new GradleException("Missing Delight test dependency: ${mod}")
+        }
+    }
+    dependencies {
+        gameTestRuntimeOnly files(testMods)
+    }
+}
+
+def gameTestDirectory = 'runs/gametest'
+if (betterCombatTestDir != null) gameTestDirectory += '-bettercombat'
+if (delightTestDir != null) gameTestDirectory += '-delight'
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('runs/server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file(gameTestDirectory)
+            sourceSet = sourceSets.gameTest
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id},minecraft"
+        }
+    }
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
+        }
+    }
+}
+
+def metadata = [
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_version: mod_version,
+        minecraft_version: minecraft_version,
+        neo_version: neo_version
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties(metadata)
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+    archiveVersion = "${project.version}-neoforge-${minecraft_version}"
+    from('LICENSE', 'ASSETS_LICENSE.md')
+}

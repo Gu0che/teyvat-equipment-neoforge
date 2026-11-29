@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_max"
+  },
+  "gui_light": "front",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_max"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_in_hand_max"
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_in_hand_max"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_in_hand_max_thirdperson"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_in_hand_max_thirdperson"
+      }
+    }
+  }
+}

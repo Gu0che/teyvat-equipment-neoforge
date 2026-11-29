@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/old_mercs_pal_max"
+  },
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "teyvat_equipment:item/claymore_handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/old_mercs_pal_in_hand_max"
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/old_mercs_pal_max"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/old_mercs_pal_max"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/old_mercs_pal_in_hand_max"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvat_equipment:mora_helmet",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:mora_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:mora_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:mora_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_helmet",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_helmet",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_boots",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_helmet",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_boots",
+      "required": false
+    }
+  ]
+}

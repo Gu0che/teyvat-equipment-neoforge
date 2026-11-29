@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/iron_point"
+  },
+  "gui_light": "front",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/iron_point"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/iron_point_in_hand"
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/iron_point_in_hand"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/iron_point_in_hand"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/iron_point_in_hand"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/iron_point_s"
+    }
+  ]
+}

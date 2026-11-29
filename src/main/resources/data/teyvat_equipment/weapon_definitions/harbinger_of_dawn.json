@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "attack_damage": 6,
+  "attack_speed": 1.6,
+  "animation_family": "sword",
+  "stars": 3,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0,
+  "attack_damage_bonus": {
+    "condition": "attacker_health_above_90_percent",
+    "refinement_bonuses": [0.14, 0.175, 0.21, 0.245, 0.28]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/song_of_broken_pines"
+  },
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "teyvat_equipment:item/claymore_handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/song_of_broken_pines_in_hand"
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/song_of_broken_pines"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/song_of_broken_pines"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/song_of_broken_pines_in_hand"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/song_of_broken_pines_s"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tier": "wood",
+  "attack_damage": 7,
+  "attack_speed": 0.8,
+  "animation_family": "claymore",
+  "stars": 1,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0
+}

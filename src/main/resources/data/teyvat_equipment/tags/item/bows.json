@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "teyvat_equipment:amos_bow",
+    "teyvat_equipment:hunters_bow",
+    "teyvat_equipment:seasoned_hunters_bow"
+  ]
+}

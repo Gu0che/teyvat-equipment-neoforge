@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "attack_damage": 6,
+  "attack_speed": 1.6,
+  "animation_family": "polearm",
+  "stars": 3,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0,
+  "attack_damage_bonus": {
+    "condition": "any_target",
+    "refinement_bonuses": [
+      0.24,
+      0.3,
+      0.36,
+      0.42,
+      0.48
+    ]
+  }
+}

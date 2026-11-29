@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "teyvat_equipment:item/hunters_bow_max_pulling_1"
+  }
+}

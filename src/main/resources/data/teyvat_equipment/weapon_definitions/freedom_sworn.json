@@ -1,0 +1,68 @@
+{
+  "tier": "netherite",
+  "attack_damage": 8,
+  "attack_speed": 1.6,
+  "animation_family": "sword",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "ability": "teyvat_equipment:freedom_sworn",
+  "timing": {
+    "capacity": 60,
+    "burst_cost": 60,
+    "skill_cooldown_ticks": 180,
+    "burst_cooldown_ticks": 300
+  },
+  "freedom": {
+    "charge_ticks": 20,
+    "plunge_window": 100,
+    "slow_falling_ticks": 20,
+    "height": 5,
+    "gather_impulse": 0.9,
+    "target_lift": 0.35,
+    "plunge_speed": 1.5,
+    "plunge_radius": 5,
+    "hole_pull": 0.3,
+    "particles_per_hit": 2,
+    "tap": {
+      "radius": 6,
+      "velocity": 0.72,
+      "damage_multiplier": 1,
+      "hole_radius": 5,
+      "hole_ticks": 40
+    },
+    "charged": {
+      "radius": 9,
+      "velocity": 0.91,
+      "damage_multiplier": 1.5,
+      "hole_radius": 7,
+      "hole_ticks": 80
+    },
+    "autumn": {
+      "windup_ticks": 20,
+      "radius": 8,
+      "duration_ticks": 160,
+      "pulse_interval_ticks": 40,
+      "initial_damage": {
+        "base": 2.6,
+        "enhancement": 0.2,
+        "refinement": 1
+      },
+      "pulse_damage": {
+        "base": 1.2,
+        "enhancement": 0.12,
+        "refinement": 0.3
+      }
+    },
+    "updraft_damage": {
+      "base": 0.5,
+      "enhancement": 0.05,
+      "refinement": 0.2
+    },
+    "plunge_damage": {
+      "base": 1,
+      "enhancement": 0.05,
+      "refinement": 0.2
+    }
+  }
+}

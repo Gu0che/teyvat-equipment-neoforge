@@ -1,0 +1,15 @@
+{
+  "parent": "teyvat_equipment:engulfing_lightning",
+  "attributes": {
+    "category": "katana",
+    "pose": "bettercombat:pose_two_handed_katana",
+    "attacks": [
+      {
+        "animation": "bettercombat:two_handed_slash_horizontal_right"
+      },
+      {
+        "animation": "bettercombat:two_handed_slash_horizontal_left"
+      }
+    ]
+  }
+}

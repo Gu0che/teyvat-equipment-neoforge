@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "attack_damage": 6,
+  "attack_speed": 1.6,
+  "animation_family": "polearm",
+  "stars": 3,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0,
+  "attack_damage_bonus": {
+    "condition": "target_is_slime_like",
+    "refinement_bonuses": [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ]
+  }
+}

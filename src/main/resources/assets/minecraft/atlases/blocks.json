@@ -1,0 +1,6 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "teyvat_equipment:entity/a_teaspoon_of_transcendence_ordinary" },
+    { "type": "minecraft:single", "resource": "teyvat_equipment:entity/a_teaspoon_of_transcendence_max" }
+  ]
+}

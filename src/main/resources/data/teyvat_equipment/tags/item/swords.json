@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "teyvat_equipment:skyward_blade",
+    "teyvat_equipment:dull_blade",
+    "teyvat_equipment:silver_sword",
+    "teyvat_equipment:cool_steel",
+    "teyvat_equipment:harbinger_of_dawn",
+    "teyvat_equipment:the_black_sword",
+    "teyvat_equipment:freedom_sworn",
+    "teyvat_equipment:mistsplitter_reforged"
+  ]
+}

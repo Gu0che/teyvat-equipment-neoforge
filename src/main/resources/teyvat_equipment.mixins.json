@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.guoche.teyvat_equipment.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "crafting.SmithingMenuMixin",
+    "crafting.WeaponExperienceOrbMixin",
+    "combat.LivingEquipmentSync",
+    "combat.MeleeAttackDamageMixin",
+    "combat.BowShotMixin",
+    "combat.MeleeSwingMixin",
+    "integration.BetterCombatDreamswordMixin",
+    "recycling.LavaCauldronRecyclingMixin",
+    "recycling.RecyclingShardMixin"
+  ],
+  "client": [
+    "client.CreativeCatalogSlotMixin",
+    "client.CreativeCatalogTabMixin",
+    "integration.JeiWeaponIconsMixin",
+    "integration.JeiBatchWeaponIconsMixin",
+    "client.SkillCooldownOverlayMixin",
+    "client.ItemInHandRendererAccess",
+    "client.FrostflakeChargeMixin",
+    "client.WeaponEquipItemLayerMixin",
+    "client.BetterCombatPolearmGripMixin",
+    "client.SwordPlayerModelMixin",
+    "client.HumanoidAttackPoseMixin",
+    "client.PolearmHandHeightMixin",
+    "client.QuickBurstHotbarMixin",
+    "client.CarriedSlotSync",
+    "client.MeleeAttackMixin",
+    "client.NativeMeleeAttackAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

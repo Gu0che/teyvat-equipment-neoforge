@@ -1,0 +1,38 @@
+{
+  "tier": "diamond",
+  "attack_damage": 7,
+  "attack_speed": 1.6,
+  "ability": "teyvat_equipment:engulfing_lightning",
+  "animation_family": "polearm",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "timing": {
+    "capacity": 80,
+    "burst_cost": 80,
+    "skill_cooldown_ticks": 400,
+    "burst_cooldown_ticks": 400
+  },
+  "raiden_multipliers": {
+    "e0": [
+      0.8,
+      0.08,
+      0.25
+    ],
+    "eye": [
+      0.25,
+      0.02,
+      0.08
+    ],
+    "q0": [
+      3,
+      0.22,
+      0.75
+    ],
+    "follow": [
+      0.35,
+      0.03,
+      0.1
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#teyvat_equipment:swords",
+    "#teyvat_equipment:claymores",
+    "#teyvat_equipment:polearms",
+    "#teyvat_equipment:catalysts",
+    "#teyvat_equipment:bows"
+  ]
+}

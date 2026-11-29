@@ -1,0 +1,47 @@
+{
+  "tier": "netherite",
+  "attack_damage": 8,
+  "attack_speed": 4,
+  "ability": "teyvat_equipment:amos_bow",
+  "animation_family": "bow",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "timing": {
+    "capacity": 60,
+    "burst_cost": 60,
+    "skill_cooldown_ticks": 200,
+    "burst_cooldown_ticks": 300
+  },
+  "charge_ticks": 30,
+  "lotus_radius": 3,
+  "retreat_distance": 5,
+  "lotus_duration": 120,
+  "taunt_radius": 5,
+  "lotus_health_ratio": 1.2,
+  "field_radius": 6,
+  "field_duration": 300,
+  "icicle_radius": 2.5,
+  "bloom_radius": 4,
+  "bloom_delay": 20,
+  "lotus_damage": [
+    1.32,
+    0.1,
+    0.4
+  ],
+  "icicle_damage": [
+    0.7,
+    0.07,
+    0.25
+  ],
+  "arrow_damage": [
+    1.2,
+    0.1,
+    0.35
+  ],
+  "bloom_damage": [
+    2,
+    0.15,
+    0.5
+  ]
+}

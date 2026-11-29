@@ -1,0 +1,17 @@
+{
+  "tier": "iron",
+  "attack_damage": 6,
+  "attack_speed": 1.6,
+  "animation_family": "catalyst",
+  "stars": 3,
+  "max_enhancement": 10,
+  "max_refinement": 5,
+  "enhancement_attack_speed": 0,
+  "particle_heal_ratios": [
+    0.01,
+    0.0125,
+    0.015,
+    0.0175,
+    0.02
+  ]
+}

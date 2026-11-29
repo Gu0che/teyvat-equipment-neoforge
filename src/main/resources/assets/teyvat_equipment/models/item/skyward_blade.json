@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/skyward_blade"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/skyward_blade_s"
+    }
+  ]
+}

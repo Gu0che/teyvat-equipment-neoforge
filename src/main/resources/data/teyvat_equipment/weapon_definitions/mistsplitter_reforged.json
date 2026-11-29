@@ -1,0 +1,35 @@
+{
+  "tier": "netherite",
+  "attack_damage": 8,
+  "attack_speed": 1.6,
+  "animation_family": "sword",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "ability": "teyvat_equipment:mistsplitter_reforged",
+  "timing": {
+    "capacity": 80,
+    "burst_cost": 80,
+    "skill_cooldown_ticks": 200,
+    "burst_cooldown_ticks": 400
+  },
+  "mistsplitter": {
+    "skill_radius": 5,
+    "storm_radius": 4,
+    "hyouka_damage": {
+      "base": 1,
+      "enhancement": 0.4,
+      "refinement": 1
+    },
+    "cut_damage": {
+      "base": 1,
+      "enhancement": 0.1,
+      "refinement": 0.3
+    },
+    "bloom_damage": {
+      "base": 1.5,
+      "enhancement": 0.15,
+      "refinement": 0.5
+    }
+  }
+}

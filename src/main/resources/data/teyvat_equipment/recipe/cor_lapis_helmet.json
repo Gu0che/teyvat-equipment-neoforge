@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "tag": "teyvat_equipment:armor_materials/cor_lapis"
+    }
+  },
+  "result": {
+    "id": "teyvat_equipment:cor_lapis_helmet"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "teyvatdelight"
+    }
+  ]
+}

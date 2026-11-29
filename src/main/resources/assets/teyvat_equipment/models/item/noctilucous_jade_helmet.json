@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "teyvat_equipment:item/noctilucous_jade_helmet"
+  }
+}

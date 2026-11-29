@@ -1,0 +1,6 @@
+{
+  "parent": "teyvat_equipment:item/polearm_in_hand",
+  "textures": {
+    "layer0": "teyvat_equipment:item/engulfing_lightning_in_hand_max_thirdperson"
+  }
+}

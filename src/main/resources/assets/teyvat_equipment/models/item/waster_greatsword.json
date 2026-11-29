@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "teyvat_equipment:item/waster_greatsword"
+  },
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "teyvat_equipment:item/claymore_handheld",
+    "textures": {
+      "layer0": "teyvat_equipment:item/waster_greatsword_in_hand"
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/waster_greatsword"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/waster_greatsword"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "teyvat_equipment:item/waster_greatsword_in_hand"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/waster_greatsword_s"
+    }
+  ]
+}

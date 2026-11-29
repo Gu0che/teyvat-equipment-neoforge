@@ -1,0 +1,93 @@
+{
+  "elemental_particle_spawn": {
+    "subtitle": "subtitles.teyvat_equipment.elemental_particle_spawn",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:elemental_particle_spawn"
+      }
+    ]
+  },
+  "elemental_particle_absorb": {
+    "subtitle": "subtitles.teyvat_equipment.elemental_particle_absorb",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:elemental_particle_absorb"
+      }
+    ]
+  },
+  "weapon_upgrade": {
+    "subtitle": "subtitles.teyvat_equipment.weapon_upgrade",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:weapon_upgrade"
+      }
+    ]
+  },
+  "weapon_transform": {
+    "subtitle": "subtitles.teyvat_equipment.weapon_transform",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:weapon_transform"
+      }
+    ]
+  },
+  "burst_ready": {
+    "subtitle": "subtitles.teyvat_equipment.burst_ready",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:burst_ready"
+      }
+    ]
+  },
+  "frost_wind": {
+    "subtitle": "subtitles.teyvat_equipment.frost_wind",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:wind/frost_wind1"
+      },
+      {
+        "name": "teyvat_equipment:wind/frost_wind2"
+      }
+    ]
+  },
+  "wind_burst": {
+    "subtitle": "subtitles.teyvat_equipment.wind_burst",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:wind/wind_burst1"
+      },
+      {
+        "name": "teyvat_equipment:wind/wind_burst2"
+      },
+      {
+        "name": "teyvat_equipment:wind/wind_burst3"
+      }
+    ]
+  },
+  "wind_smash": {
+    "subtitle": "subtitles.teyvat_equipment.wind_smash",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:wind/wind_smash1"
+      },
+      {
+        "name": "teyvat_equipment:wind/wind_smash2"
+      },
+      {
+        "name": "teyvat_equipment:wind/wind_smash3"
+      },
+      {
+        "name": "teyvat_equipment:wind/wind_smash4"
+      }
+    ]
+  },
+  "frost_wind_loop": {
+    "subtitle": "subtitles.teyvat_equipment.frost_wind_loop",
+    "sounds": [
+      {
+        "name": "teyvat_equipment:wind/frost_wind_loop",
+        "stream": true
+      }
+    ]
+  }
+}

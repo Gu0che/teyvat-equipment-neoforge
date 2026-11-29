@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "teyvat_equipment:primordial_jade_winged_spear",
+    "teyvat_equipment:beginners_protector",
+    "teyvat_equipment:iron_point",
+    "teyvat_equipment:engulfing_lightning",
+    "teyvat_equipment:white_tassel",
+    "teyvat_equipment:black_tassel"
+  ]
+}

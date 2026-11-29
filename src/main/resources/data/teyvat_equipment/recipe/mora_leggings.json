@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "tag": "teyvat_equipment:armor_materials/mora"
+    }
+  },
+  "result": {
+    "id": "teyvat_equipment:mora_leggings"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "teyvatdelight"
+    }
+  ]
+}

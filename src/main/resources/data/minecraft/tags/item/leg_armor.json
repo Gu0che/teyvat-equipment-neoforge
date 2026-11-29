@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvat_equipment:mora_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_leggings",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_leggings",
+      "required": false
+    }
+  ]
+}

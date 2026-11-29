@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#teyvat_equipment:weapons",
+    "#teyvat_equipment:armor"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "teyvat_equipment:silver_sword",
+    "teyvat_equipment:pocket_grimoire",
+    "teyvat_equipment:iron_point",
+    "teyvat_equipment:old_mercs_pal",
+    "teyvat_equipment:seasoned_hunters_bow"
+  ]
+}

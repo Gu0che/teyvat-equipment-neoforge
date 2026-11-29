@@ -1,0 +1,94 @@
+{
+  "tier": "netherite",
+  "attack_damage": 10,
+  "attack_speed": 1,
+  "animation_family": "claymore",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "ability": "teyvat_equipment:a_teaspoon_of_transcendence",
+  "timing": {
+    "capacity": 80,
+    "burst_cost": 80,
+    "skill_cooldown_ticks": 80,
+    "burst_cooldown_ticks": 400
+  },
+  "transcendence": {
+    "normal": {
+      "normal_range": 6,
+      "normal_width": 3,
+      "normal_height": 6,
+      "combo_reset_ticks": 40
+    },
+    "solve": {
+      "hold_ticks": 6,
+      "shot_interval_ticks": 5,
+      "ray_interval_ticks": 20,
+      "firing_ticks": 100,
+      "charged_range": 12,
+      "shot_width": 0.65,
+      "ray_width": 1
+    },
+    "heat": {
+      "heat_max": 100,
+      "unlock_heat": 50,
+      "heat_per_second": 12,
+      "heat_per_ray": 8,
+      "held_cooling": 10,
+      "stored_cooling": 30,
+      "overload_attack_interval": 2
+    },
+    "chair": {
+      "chair_ticks": 120,
+      "chair_speed": 0.36,
+      "chair_sprint_speed": 0.58,
+      "chair_dash_speed": 0.95,
+      "chair_dash_ticks": 5
+    },
+    "skills": {
+      "skill_target_range": 12,
+      "skill_radius": 1.5,
+      "burst_radius": 6,
+      "empowered_heat": 50,
+      "second_shot_multiplier": 4
+    },
+    "tactics": {
+      "tactics_step": 10,
+      "tactics_max": 10,
+      "tactics_ticks": 1200,
+      "tactics_burst_bonus": 0.1
+    },
+    "damage": {
+      "normal": {
+        "base": 1.0,
+        "enhancement": 0.0,
+        "refinement": 0.0
+      },
+      "charged": {
+        "base": 0.4,
+        "enhancement": 0.03,
+        "refinement": 0.1
+      },
+      "ray": {
+        "base": 1.2,
+        "enhancement": 0.08,
+        "refinement": 0.25
+      },
+      "e0": {
+        "base": 0.65,
+        "enhancement": 0.06,
+        "refinement": 0.18
+      },
+      "bomb": {
+        "base": 0.7,
+        "enhancement": 0.06,
+        "refinement": 0.2
+      },
+      "beam": {
+        "base": 2.4,
+        "enhancement": 0.18,
+        "refinement": 0.6
+      }
+    }
+  }
+}

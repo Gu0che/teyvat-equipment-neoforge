@@ -1,0 +1,49 @@
+{
+  "tier": "netherite",
+  "attack_damage": 10,
+  "attack_speed": 1.0,
+  "animation_family": "claymore",
+  "stars": 5,
+  "max_enhancement": 10,
+  "max_refinement": 2,
+  "enhancement_attack_speed": 0.1,
+  "ability": "teyvat_equipment:song_of_broken_pines",
+  "timing": {
+    "capacity": 80,
+    "burst_cost": 80,
+    "skill_cooldown_ticks": 120,
+    "burst_cooldown_ticks": 400
+  },
+  "pines_multipliers": {
+    "tap": [
+      0.8,
+      0.08,
+      0.25
+    ],
+    "hold": [
+      1.4,
+      0.12,
+      0.4
+    ],
+    "blade": [
+      0.4,
+      0.04,
+      0.12
+    ],
+    "burst": [
+      1.5,
+      0.12,
+      0.4
+    ],
+    "blast": [
+      2,
+      0.15,
+      0.5
+    ],
+    "stack": [
+      0.2,
+      0.02,
+      0.06
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "teyvat_equipment:dull_blade",
+    "teyvat_equipment:apprentices_notes",
+    "teyvat_equipment:beginners_protector",
+    "teyvat_equipment:waster_greatsword",
+    "teyvat_equipment:hunters_bow"
+  ]
+}

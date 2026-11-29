@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "teyvat_equipment:item/hunters_bow"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_s"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_pulling_0"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.65
+      },
+      "model": "teyvat_equipment:item/hunters_bow_pulling_1"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.9
+      },
+      "model": "teyvat_equipment:item/hunters_bow_pulling_2"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.0,
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_s_pulling_0"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.65,
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_s_pulling_1"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:pull": 0.9,
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_s_pulling_2"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:special_charge": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_pulling_3"
+    },
+    {
+      "predicate": {
+        "teyvat_equipment:pulling": 1.0,
+        "teyvat_equipment:special_charge": 1.0,
+        "teyvat_equipment:fully_upgraded": 1.0
+      },
+      "model": "teyvat_equipment:item/hunters_bow_s_pulling_3"
+    }
+  ]
+}

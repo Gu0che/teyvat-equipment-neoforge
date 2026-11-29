@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvat_equipment:mora_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:primogem_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:noctilucous_jade_chestplate",
+      "required": false
+    },
+    {
+      "id": "teyvat_equipment:cor_lapis_chestplate",
+      "required": false
+    }
+  ]
+}
