@@ -5,7 +5,10 @@ import net.minecraft.world.phys.Vec3;
 /** Shared frost volume: the upper cone opens to its radius, then descends below the impact plane. */
 record FrostflakeBloomShape(Vec3 contact,double radius) {
     public FrostflakeBloomShape { radius=Math.max(0,Math.min(16,radius)); }
-    public Vec3 apex(){return contact.add(0,Math.max(1.6,Math.min(3.5,radius*.65)),0);}
+    public Vec3 apex() {
+        double rise = Math.max(1.6, Math.min(3.5, radius * .65));
+        return contact.add(0, rise + 1, 0);
+    }
     private double span(){return apex().y-contact.y+radius;}
     private double opening(double progress) {
         // Preserve the existing cone width above contact; do not narrow old ground-level hits

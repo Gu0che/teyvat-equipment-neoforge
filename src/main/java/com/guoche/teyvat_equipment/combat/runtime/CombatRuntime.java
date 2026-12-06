@@ -113,6 +113,11 @@ public final class CombatRuntime {
         return ability(WeaponDefinitions.AMOS_BOW) instanceof AmosAbility amos && amos.impact(arrow, hit);
     }
 
+    public static void normalAttackHit(ServerPlayer attacker, LivingEntity victim) {
+        var ability = ability(WeaponDefinitions.RAIDEN);
+        if (ability instanceof RaidenAbility raiden) raiden.coordinatedAttack(attacker, victim);
+    }
+
     public static boolean protectFall(ServerPlayer player) {
         return ABILITIES.values().stream().anyMatch(ability -> ability.protectFall(player));
     }

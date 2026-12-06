@@ -2,13 +2,13 @@ package com.guoche.teyvat_equipment.client.model;
 
 import com.guoche.teyvat_equipment.client.render.SpellbookRenderer;
 import com.guoche.teyvat_equipment.TeyvatEquipment;
+import com.guoche.teyvat_equipment.combat.definition.WeaponAnimationFamily;
 import com.guoche.teyvat_equipment.combat.definition.WeaponDefinitions;
-import com.guoche.teyvat_equipment.item.EquipmentCatalyst;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -24,9 +24,14 @@ public final class SpellbookModels {
 
     @SubscribeEvent
     public static void bake(ModelEvent.ModifyBakingResult event) {
-        event.getModels().replaceAll((id, model) -> id.getVariant().equals("inventory")
-                && BuiltInRegistries.ITEM.get(id.id()) instanceof EquipmentCatalyst
-                ? new BookModel(model, id.id().equals(WeaponDefinitions.MOONGLOW)) : model);
+        var models = event.getModels();
+        // Look up each model explicitly so a lazy registry can bake it on demand.
+        for (var entry : WeaponDefinitions.entries()) {
+            if (entry.definition().animationFamily() != WeaponAnimationFamily.CATALYST) continue;
+            var location = ModelResourceLocation.inventory(entry.id());
+            var model = models.get(location);
+            if (model != null) models.put(location, new BookModel(model, entry.id().equals(WeaponDefinitions.MOONGLOW)));
+        }
     }
 
     private static final class BookModel extends BakedModelWrapper<BakedModel> {

@@ -12,6 +12,26 @@
     }
   },
   "perspectives": {
+    "ground": {
+      "parent": "teyvat_equipment:item/polearm_in_hand",
+      "textures": {
+        "layer0": "teyvat_equipment:item/primordial_jade_winged_spear_in_hand_thirdperson"
+      },
+      "display": {
+        "ground": {
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            1.7,
+            1.7,
+            0.85
+          ]
+        }
+      }
+    },
     "firstperson_righthand": {
       "parent": "teyvat_equipment:item/polearm_in_hand",
       "textures": {

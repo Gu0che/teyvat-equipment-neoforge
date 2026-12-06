@@ -1,4 +1,18 @@
 {
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  },
   "parent": "minecraft:item/bow",
   "textures": {
     "layer0": "teyvat_equipment:item/amos_bow_max"

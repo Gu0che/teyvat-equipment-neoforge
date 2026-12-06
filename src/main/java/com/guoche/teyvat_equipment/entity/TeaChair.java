@@ -32,6 +32,7 @@ public final class TeaChair extends Entity {
     private int interpolation;
     private Vec3 target = Vec3.ZERO;
     private float targetYaw;
+    private boolean movingOnClient;
 
     public TeaChair(EntityType<? extends TeaChair> type, Level level) {
         super(type, level);
@@ -59,6 +60,10 @@ public final class TeaChair extends Entity {
 
     public boolean ownedBy(Player player) {
         return player.getUUID().equals(owner) && player.getVehicle() == this;
+    }
+
+    public boolean isMovingOnClient() {
+        return movingOnClient;
     }
 
     public static TeaChair start(Player player, ItemStack stack, TranscendenceTuning.Chair tuning) {
@@ -106,17 +111,19 @@ public final class TeaChair extends Entity {
 
     private void playStartup() {
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, .6F, 1.6F);
-        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, .65F, 1.35F);
     }
 
     @Override
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) {
+            movingOnClient = false;
             if (interpolation > 0) {
-                setPos(position().lerp(target, 1D / interpolation));
+                Vec3 previous = position();
+                setPos(previous.lerp(target, 1D / interpolation));
                 setYRot(getYRot() + Mth.wrapDegrees(targetYaw - getYRot()) / interpolation);
                 interpolation--;
+                movingOnClient = position().subtract(previous).horizontalDistanceSqr() > 1.0E-6;
             }
             return;
         }
@@ -133,11 +140,12 @@ public final class TeaChair extends Entity {
         double sprintSpeed = Math.max(tuning.chairSpeed(), tuning.chairSprintSpeed());
         double speed = dash ? Math.max(sprintSpeed, tuning.chairDashSpeed()) : sprinting ? sprintSpeed : tuning.chairSpeed();
         if (dash) dashTicks--;
-        double gravity = onGround() ? -.08 : Math.max(-1.5, (getDeltaMovement().y - .08) * .98);
-        Vec3 motion = Vec3.directionFromRotation(0, getYRot()).scale(speed).add(0, gravity, 0);
+        Vec3 motion = Vec3.directionFromRotation(0, getYRot()).scale(speed);
         setDeltaMovement(motion);
+        // Enable vanilla step-up collision resolution even when hovering above the ground.
+        // With zero requested vertical movement, the chair keeps its current height off ledges.
+        setOnGround(true);
         move(MoverType.SELF, motion);
-        if (verticalCollision) setDeltaMovement(getDeltaMovement().multiply(1, 0, 1));
         player.fallDistance = 0;
         if ((dash || tickCount % 4 == 0) && getDeltaMovement().horizontalDistanceSqr() > .001) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + .5, getZ(), dash ? 5 : 2, .2, .15, .2, .015);

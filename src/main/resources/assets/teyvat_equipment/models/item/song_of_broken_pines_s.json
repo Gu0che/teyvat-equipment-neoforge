@@ -24,9 +24,23 @@
       }
     },
     "ground": {
-      "parent": "minecraft:item/handheld",
+      "parent": "teyvat_equipment:item/claymore_handheld",
       "textures": {
         "layer0": "teyvat_equipment:item/song_of_broken_pines_in_hand_max"
+      },
+      "display": {
+        "ground": {
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            1.45,
+            1.45,
+            1.45
+          ]
+        }
       }
     }
   }

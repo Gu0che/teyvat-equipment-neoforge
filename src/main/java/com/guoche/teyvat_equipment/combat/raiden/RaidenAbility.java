@@ -96,6 +96,10 @@ public final class RaidenAbility implements WeaponAbility {
         if (source instanceof SkillDamage
                 || !(source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() == attacker
                     || source.is(DamageTypes.ARROW) || source.is(CATALYST_WAVE))) return;
+        coordinatedAttack(attacker, victim);
+    }
+
+    public void coordinatedAttack(ServerPlayer attacker, LivingEntity victim) {
         long now = PlayerCombatState.now(attacker);
         ServerPlayer eyeOwner = null;
         Eye strongest = null;

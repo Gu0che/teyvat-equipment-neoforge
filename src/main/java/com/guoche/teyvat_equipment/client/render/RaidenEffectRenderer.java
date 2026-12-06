@@ -11,12 +11,40 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import org.joml.Matrix4f;
 
-/** Procedural resolve points, Eye of Stormy Judgment and the existing slash/rift mesh; no textures. */
+/** Resolve wheel with a textured base, dynamic nodes, and procedural slash/rift effects. */
 public final class RaidenEffectRenderer extends EntityRenderer<RaidenEffect> {
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("teyvat_equipment","textures/effect/solid_white.png");
     private static final RenderType GLOW = RenderType.entityTranslucentEmissive(SOLID);
-    // The depth-writing standard entity pass also remains visible against shader-pack skies.
-    private static final RenderType CONSTELLATION = RenderType.entityTranslucent(SOLID);
+    private static final RenderType RESOLVE_POINTS = RenderType.entityTranslucentCull(
+            ResourceLocation.fromNamespaceAndPath("teyvat_equipment", "textures/effect/raiden_resolve_point.png"));
+    private static final float RESOLVE_POINT_HALF_SIZE = .025F;
+    private static final float RESOLVE_POINT_DEPTH = .008F;
+    private static final RenderType RESOLVE_BASE = RenderType.entityTranslucent(
+            ResourceLocation.fromNamespaceAndPath("teyvat_equipment", "textures/effect/raiden_resolve_ring.png"));
+    private static final RenderType STORMY_EYE = RenderType.entityTranslucent(
+            ResourceLocation.fromNamespaceAndPath("teyvat_equipment", "textures/effect/raiden_stormy_eye.png"));
+    private static final RenderType RESOLVE_NODES = RenderType.entityTranslucent(
+            ResourceLocation.fromNamespaceAndPath("teyvat_equipment", "textures/effect/raiden_resolve_nodes.png"));
+    private static final int NODE_COLUMNS = 8;
+    private static final int NODE_ROWS = 4;
+    private static final int ELECTRO_FRAMES = 30;
+    private static final int MAJOR_DIM_TILE = 30;
+    private static final int MAJOR_LIT_TILE = 31;
+    private static final float ELECTRO_LOOP_TICKS = 52.36F;
+    private static final float EYE_TEXTURE_HALF_SIZE = .44F;
+    // The pixel bounds of the former translucent fill in raiden_stormy_eye.png.
+    private static final EyeRegion[] EYE_PORTAL_REGIONS = {
+            new EyeRegion(6, 5, 10, 6),
+            new EyeRegion(4, 6, 7, 7), new EyeRegion(9, 6, 12, 7),
+            new EyeRegion(2, 7, 6, 9), new EyeRegion(10, 7, 14, 9),
+            new EyeRegion(4, 9, 7, 10), new EyeRegion(9, 9, 12, 10),
+            new EyeRegion(6, 10, 10, 11)
+    };
+    private static final float RING_RADIUS = .94F;
+    private static final int RING_POINTS = 60;
+    private static final RingPoint[] RING = createRing();
+    private static final int[] MAJOR = {0, 20, 40};
+    private static final int[] ELECTRO = {10, 30, 50};
     private final ItemRenderer items;
     public RaidenEffectRenderer(EntityRendererProvider.Context c){super(c);items=c.getItemRenderer();}
     private static void point(VertexConsumer v,Matrix4f m,float x,float y,float z,int color){v.addVertex(m,x,y,z).setColor(color).setUv(0,0).setOverlay(0).setLight(15728880).setNormal(0,1,0);}
@@ -24,20 +52,34 @@ public final class RaidenEffectRenderer extends EntityRenderer<RaidenEffect> {
         point(v,m,x0,y0,z,color);point(v,m,x1,y1,z,color);point(v,m,x2,y2,z,color);point(v,m,x3,y3,z,color);
         point(v,m,x3,y3,z,color);point(v,m,x2,y2,z,color);point(v,m,x1,y1,z,color);point(v,m,x0,y0,z,color);
     }
-    private static void band(VertexConsumer v,Matrix4f m,double a,double b,float r,float w,int color){
-        quad(v,m,(float)Math.cos(a)*(r-w),(float)Math.sin(a)*(r-w),(float)Math.cos(b)*(r-w),(float)Math.sin(b)*(r-w),
-                (float)Math.cos(b)*(r+w),(float)Math.sin(b)*(r+w),(float)Math.cos(a)*(r+w),(float)Math.sin(a)*(r+w),0,color);
+    private record RingPoint(float x, float y) {}
+
+    private record EyeRegion(int left, int top, int right, int bottom) {}
+
+    private static RingPoint[] createRing() {
+        var points = new RingPoint[RING_POINTS];
+        for (int i = 0; i < points.length; i++) {
+            double angle = Math.PI / 2 - Math.PI * 2 * i / points.length;
+            points[i] = new RingPoint((float)Math.cos(angle) * RING_RADIUS, (float)Math.sin(angle) * RING_RADIUS);
+        }
+        return points;
     }
-    private static void dot(VertexConsumer v,Matrix4f m,float x,float y,float size,int color){
-        quad(v,m,x-size,y-size,x+size,y-size,x+size,y+size,x-size,y+size,0,color);
-        quad(v,m,x-size*.72F,y,x+size*.72F,y,x+size*.72F,y+size*.18F,x-size*.72F,y+size*.18F,.008F,color);
+
+    private static void texturedSquare(VertexConsumer vertices, Matrix4f pose, float x, float y, float halfSize) {
+        texturedQuad(vertices, pose, x, y, 0, halfSize, halfSize);
     }
-    private static void eye(VertexConsumer v,Matrix4f m,float x,float y,float size,int color){
-        // Deep violet-blue layers keep the eye readable as Electro instead of a white icon.
-        quad(v,m,x,y+size,x+size*1.75F,y,x,y-size,x-size*1.75F,y,.01F,0xFF251B58);
-        dot(v,m,x,y,size*.62F,0xFF493786);
-        dot(v,m,x,y,size*.40F,0xFF17113B);
-        dot(v,m,x,y,size*.22F,0xFF7561C4);
+
+    private static void texturedQuad(VertexConsumer vertices, Matrix4f pose, float x, float y, float z,
+                                     float halfWidth, float halfHeight) {
+        texturedVertex(vertices, pose, x - halfWidth, y - halfHeight, z, 0, 1);
+        texturedVertex(vertices, pose, x + halfWidth, y - halfHeight, z, 1, 1);
+        texturedVertex(vertices, pose, x + halfWidth, y + halfHeight, z, 1, 0);
+        texturedVertex(vertices, pose, x - halfWidth, y + halfHeight, z, 0, 0);
+    }
+
+    private static void texturedVertex(VertexConsumer vertices, Matrix4f pose, float x, float y, float z, float u, float v) {
+        vertices.addVertex(pose, x, y, z).setColor(0xFFFFFFFF).setUv(u, v)
+                .setOverlay(0).setLight(LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
     }
     @Override public void render(RaidenEffect e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var p=e.owner();if(p==null)return;
@@ -52,40 +94,19 @@ public final class RaidenEffectRenderer extends EntityRenderer<RaidenEffect> {
         if(mode==0){
             // Resolve is a dotted wheel, not a continuous ring. The top major point is
             // replaced by the Eye while E is active, matching the in-game composition.
-            pose.translate(0,1.45,-.50);var m=pose.last().pose();var v=buffers.getBuffer(CONSTELLATION);
-            int progress=Math.max(0,Math.min(60,e.value()));
-            for(int i=0;i<60;i++){
-                // Keep the established back-view progress order; only Electro-node activation is remapped below.
-                double a=Math.PI/2-Math.PI*2*i/60D;
-                float x=(float)Math.cos(a)*.94F,y=(float)Math.sin(a)*.94F;
-                if(i==0&&e.eye())continue;
-                if(i<progress){
-                    dot(v,m,x,y,.025F,0xFF35246E);
-                    dot(v,m,x,y,.012F,0xFF6550AE);
-                }else dot(v,m,x,y,.020F,0x66321F76);
+            pose.translate(0, 1.45, -.50);
+            var m = pose.last().pose();
+            int progress = Math.clamp(e.value(), 0, RING_POINTS);
+            if (progress > 0) {
+                texturedSquare(buffers.getBuffer(RESOLVE_BASE), m, 0, 0, 1);
+                wheelPoints(buffers.getBuffer(RESOLVE_POINTS), m, progress, e.eye());
+                wheelNodes(buffers.getBuffer(RESOLVE_NODES), m, progress, e.eye(), age);
             }
-            double[] major={Math.PI/2,-Math.PI/6,7*Math.PI/6};
-            int[] majorAt={1,21,41};
-            for(int i=0;i<major.length;i++){
-                if(i==0&&e.eye())continue;
-                double a=major[i];float x=(float)Math.cos(a)*.94F,y=(float)Math.sin(a)*.94F;
-                dot(v,m,x,y,.092F,progress>=majorAt[i]?0xFF35246E:0x6620184C);
-                if(progress>=majorAt[i])dot(v,m,x,y,.052F,0xFF7561C4);
-            }
-            double[] electro={Math.PI/6,3*Math.PI/2,5*Math.PI/6};
-            int[] electroAt={20,40,60};
-            for(int i=0;i<electro.length;i++){
-                double a=electro[i];float x=(float)Math.cos(a)*.94F,y=(float)Math.sin(a)*.94F;
-                if(progress<electroAt[i])continue;
-                dot(v,m,x,y,.12F,0xFF35246E);
-                dot(v,m,x,y,.072F,0xFF6550AE);
-                for(int j=0;j<3;j++){double b=age*.04+j*Math.PI*2/3;dot(v,m,x+(float)Math.cos(b)*.14F,y+(float)Math.sin(b)*.14F,.020F,0xFF7561C4);}
-            }
-            if(e.eye())eye(v,m,0,.94F,.22F,0);
+            if (e.eye()) stormyEye(buffers, m, RING_RADIUS);
         }else if(mode==4){
             // Eye alone occupies the exact top major point of the resolve wheel.
-            pose.translate(0,2.39,-.50);var m=pose.last().pose();var v=buffers.getBuffer(CONSTELLATION);
-            eye(v,m,0,0,.22F,0);
+            pose.translate(0, 2.39, -.50);
+            stormyEye(buffers, pose.last().pose(), 0);
         }else if(mode==1){
             float t=Math.min(1,age/20),pull=smooth((t-.15F)/.65F);
             float cut=smooth((t-.8F)/.2F);
@@ -148,6 +169,62 @@ public final class RaidenEffectRenderer extends EntityRenderer<RaidenEffect> {
             }
         }
         pose.popPose();super.render(e,yaw,partial,pose,buffers,light);
+    }
+    private static void stormyEye(MultiBufferSource buffers, Matrix4f pose, float centerY) {
+        var portal = buffers.getBuffer(RenderType.endPortal());
+        float pixelSize = EYE_TEXTURE_HALF_SIZE / 8;
+        for (var region : EYE_PORTAL_REGIONS) {
+            float left = (region.left() - 8) * pixelSize;
+            float right = (region.right() - 8) * pixelSize;
+            float bottom = centerY + (8 - region.bottom()) * pixelSize;
+            float top = centerY + (8 - region.top()) * pixelSize;
+            portal.addVertex(pose, left, bottom, 0);
+            portal.addVertex(pose, right, bottom, 0);
+            portal.addVertex(pose, right, top, 0);
+            portal.addVertex(pose, left, top, 0);
+            portal.addVertex(pose, left, top, 0);
+            portal.addVertex(pose, right, top, 0);
+            portal.addVertex(pose, right, bottom, 0);
+            portal.addVertex(pose, left, bottom, 0);
+        }
+        texturedSquare(buffers.getBuffer(STORMY_EYE), pose, 0, centerY, EYE_TEXTURE_HALF_SIZE);
+    }
+
+    private static void wheelPoints(VertexConsumer vertices, Matrix4f pose, int progress, boolean hasEye) {
+        for (int i = hasEye ? 1 : 0; i < progress; i++) {
+            var point = RING[i];
+            // Each side faces outward and sits in front of the dark ring from that side.
+            texturedQuad(vertices, pose, point.x(), point.y(), RESOLVE_POINT_DEPTH,
+                    RESOLVE_POINT_HALF_SIZE, RESOLVE_POINT_HALF_SIZE);
+            texturedQuad(vertices, pose, point.x(), point.y(), -RESOLVE_POINT_DEPTH,
+                    -RESOLVE_POINT_HALF_SIZE, RESOLVE_POINT_HALF_SIZE);
+        }
+    }
+
+    private static void wheelNodes(VertexConsumer vertices, Matrix4f pose, int progress, boolean hasEye, float age) {
+        for (int node : MAJOR) {
+            if (node == 0 && hasEye) continue;
+            nodeSprite(vertices, pose, RING[node], .122F, progress > node ? MAJOR_LIT_TILE : MAJOR_DIM_TILE);
+        }
+        int frame = (int) (age % ELECTRO_LOOP_TICKS * ELECTRO_FRAMES / ELECTRO_LOOP_TICKS);
+        for (int i = 0; i < ELECTRO.length && progress >= (i + 1) * 20; i++) {
+            nodeSprite(vertices, pose, RING[ELECTRO[i]], .19F, frame);
+        }
+    }
+
+    private static void nodeSprite(VertexConsumer vertices, Matrix4f pose, RingPoint point, float halfSize, int tile) {
+        int column = tile % NODE_COLUMNS;
+        int row = tile / NODE_COLUMNS;
+        float u0 = (float) column / NODE_COLUMNS, u1 = (float) (column + 1) / NODE_COLUMNS;
+        float v0 = (float) row / NODE_ROWS, v1 = (float) (row + 1) / NODE_ROWS;
+        float left = point.x() - halfSize, right = point.x() + halfSize;
+        float bottom = point.y() - halfSize, top = point.y() + halfSize;
+        // Keep the sprite in front of the small progress dots and their raised highlights.
+        float depth = .012F;
+        texturedVertex(vertices, pose, left, bottom, depth, u0, v1);
+        texturedVertex(vertices, pose, right, bottom, depth, u1, v1);
+        texturedVertex(vertices, pose, right, top, depth, u1, v0);
+        texturedVertex(vertices, pose, left, top, depth, u0, v0);
     }
     private static float smooth(float x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
     @Override public ResourceLocation getTextureLocation(RaidenEffect e){return net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS;}

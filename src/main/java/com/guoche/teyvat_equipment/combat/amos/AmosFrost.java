@@ -68,6 +68,7 @@ final class AmosFrost {
                 return true;
             }
             if (SkillDamage.hit(shot.owner, target, shot.weapon, shot.directDamage)) {
+                CombatRuntime.normalAttackHit(shot.owner, target);
                 rollChargedParticle(shot, target);
             }
         }
@@ -152,7 +153,7 @@ final class AmosFrost {
         @Override
         public void resolve(ServerPlayer player) {
             var level = player.serverLevel();
-            AmosArea.damage(player, shape.contact(), tuning.bloomRadius(), weapon, damage, false);
+            AmosArea.damage(player, shape.contact(), shape.apex(), shape.radius(), weapon, damage, false);
             FrostflakeBloomEffects.begin(level, shape);
             FrostflakeBloomEffects.step(level, shape, 0);
             CombatRuntime.schedule(level, new BloomOpening(owner, dueAt + FrostflakeBloomEffects.DURATION_TICKS, shape));

@@ -32,7 +32,10 @@ public final class MoonglowModel {
         pendantRight.xRot = pendantRight.getInitialPose().xRot + swing * .9F;
     }
     public void render(PoseStack pose, MultiBufferSource buffers, RenderType type, int light, int overlay) {
-        root.render(pose, buffers.getBuffer(type), light, overlay, -1);
+        var vertices = buffers.getBuffer(type);
+        // Keep the authored faces when a rendering mod replaces ModelPart.render with cached cuboids.
+        root.visit(pose, (partPose, path, index, cube) ->
+                cube.compile(partPose, vertices, light, overlay, -1));
     }
 
     private static ModelPart ordinaryRoot() {

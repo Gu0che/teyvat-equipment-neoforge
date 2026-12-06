@@ -22,13 +22,14 @@ public final class TranscendenceVisuals {
         com.guoche.teyvat_equipment.entity.SandroneAttackEffect.missile(p.level(),from,to);
         p.level().playSound(null,from.x,from.y,from.z,SoundEvents.SNOWBALL_THROW,SoundSource.PLAYERS,.35F,1.6F);
     }
-    public static void rayImpact(ServerLevel l,Vec3 p){
-        l.sendParticles(ParticleTypes.EXPLOSION,p.x,p.y,p.z,1,0,0,0,0);
-        l.sendParticles(ParticleTypes.ELECTRIC_SPARK,p.x,p.y,p.z,12,.3,.3,.3,.12);
-        for(int i=0;i<16;i++){double a=i*Math.PI/8;point(l,p.add(Math.cos(a)*.65,0,Math.sin(a)*.65),true);}
+    static void rayImpact(ServerLevel level, Vec3 at) {
+        level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 18, .36, .3, .36, .15);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 8, .22, .2, .22, .14);
     }
-    public static void rayImpactSound(ServerLevel l,Vec3 p){
-        l.playSound(null,p.x,p.y,p.z,SoundEvents.FIREWORK_ROCKET_BLAST,SoundSource.PLAYERS,.45F,1.25F);
+
+    static void rayImpactSound(ServerLevel level, Vec3 at) {
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, .9F, .95F);
     }
     public static void collapse(ServerLevel l,Vec3 p,double radius,int age){
         double r=radius*(1-age/10.);for(int i=0;i<24;i++){double a=i*Math.PI/12+age*.12;point(l,p.add(Math.cos(a)*r,.25+age*.08,Math.sin(a)*r),i%2==0);}
